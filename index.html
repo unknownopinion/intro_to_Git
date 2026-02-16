@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Security: CSP to prevent XSS and limit resource loading -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com 'unsafe-inline' 'unsafe-eval'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:;">
+    <title>Constitutional Resilience: US vs. Weimar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Security: SRI Hash for Integrity Verification -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js" integrity="sha384-9MhbyIRcBVQiiC7FSd7T38oJNj2Zh+EfxS7/vjhBi4OOT78NlHSnzM31EZRWR1LZ" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', sans-serif; background-color: #f5f5f4; color: #1c1917; }
+        h1, h2, h3, h4, .serif { font-family: 'Merriweather', serif; }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        .card { transition: all 0.3s ease; }
+        .card:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+        .hidden-content { display: none; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .active-tab { border-bottom: 3px solid #d97706; color: #f59e0b; font-weight: 700; }
+        .inactive-tab { color: #d6d3d1; }
+        .inactive-tab:hover { color: #ffffff; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+    <!-- Chosen Palette: Stone & Amber (Academic/Historical/Legal) -->
+    <!-- Application Structure Plan:
+         1. Introduction: Thesis statement arguing against the inevitable slide to dictatorship.
+         2. The Article 48 Analysis: Direct comparison of Weimar's "Suicide Clause" vs US Emergency Powers using cards.
+         3. The Firewall of Law: Interactive Chart visualizing SCOTUS overturning executive overreach (Data-driven argument).
+         4. The Forum Rebuttal: Interactive Accordion addressing common social media fears with Primary Source citations.
+         5. The Conclusion: Synthesis of the argument.
+         Rationale: This structure breaks the "essay" into evidence-based modules, allowing the user to verify the "checks and balances" actively. -->
+    <!-- Visualization & Content Choices:
+         1. Comparison Grid: Text-based comparison of Article 48 vs US Constitution. Goal: Inform/Contrast.
+         2. Bar Chart (Chart.js): "Judicial Review Efficacy" - Shows frequency of SCOTUS checking Exec power. Goal: Prove Institutional Strength.
+         3. Interactive Accordion: "Myth vs Reality" for Social Media arguments. Goal: Debate/Squash misinformation.
+         CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="bg-stone-100 min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="bg-stone-900 text-stone-100 shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold serif tracking-wider">Res Publica Analytics</span>
+                </div>
+                <div class="flex overflow-x-auto md:overflow-visible items-center space-x-4 md:space-x-8 pb-2 md:pb-0 scrollbar-hide">
+                    <button id="nav-intro" onclick="switchSection('intro')" class="nav-btn hover:text-white transition whitespace-nowrap active-tab">Thesis</button>
+                    <button id="nav-comparison" onclick="switchSection('comparison')" class="nav-btn inactive-tab hover:text-white transition whitespace-nowrap">The Article 48 Fallacy</button>
+                    <button id="nav-judiciary" onclick="switchSection('judiciary')" class="nav-btn inactive-tab hover:text-white transition whitespace-nowrap">Judicial Firewalls</button>
+                    <button id="nav-forum" onclick="switchSection('forum')" class="nav-btn inactive-tab hover:text-white transition whitespace-nowrap">Forum Debates</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-6xl">
+
+        <!-- SECTION 1: INTRO / THESIS -->
+        <section id="intro" class="section-content fade-in space-y-8">
+            <div class="bg-white p-8 rounded-lg shadow-sm border-t-4 border-amber-700">
+                <h1 class="text-4xl font-bold text-stone-900 mb-4 serif">Why the U.S. is Not Weimar Germany</h1>
+                <h2 class="text-xl text-stone-600 mb-6 italic">A Constitutional Stress Test Analysis</h2>
+                <div class="prose max-w-none text-stone-800 leading-relaxed">
+                    <p class="mb-4">
+                        A pervasive anxiety haunts modern political discourse: the fear that the United States is tracing the footsteps of the Weimar Republic, destined to fall into dictatorship through a legal loophole similar to <strong>Article 48</strong>. This interactive essay argues that this comparison is legally and structurally flawed.
+                    </p>
+                    <p class="mb-4">
+                        While vigilance is necessary, the U.S. Constitution contains specific "circuit breakers"—absent in 1930s Germany—that prevent the consolidation of absolute power. Through an examination of primary sources, including <em>The Federalist Papers</em>, landmark Supreme Court rulings like <em>Youngstown Sheet & Tube Co. v. Sawyer</em>, and the text of the Constitution itself, we demonstrate that the American system is designed to gridlock tyranny, not facilitate it.
+                    </p>
+                    <p>
+                        Explore the data and legal arguments below to understand why the "Weimar Scenario" is incompatible with American constitutional architecture.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-stone-200 p-6 rounded-lg text-center">
+                    <h3 class="font-bold text-xl mb-2 serif text-stone-800">No "Suicide Clause"</h3>
+                    <p class="text-sm text-stone-700">Unlike Weimar, the US Constitution has no provision allowing the Executive to unilaterally suspend the Bill of Rights.</p>
+                </div>
+                <div class="bg-stone-200 p-6 rounded-lg text-center">
+                    <h3 class="font-bold text-xl mb-2 serif text-stone-800">Judicial Supremacy</h3>
+                    <p class="text-sm text-stone-700">The US Judiciary (<em>Marbury v. Madison</em>) has the final say on law, unlike the weaker Weimar courts.</p>
+                </div>
+                <div class="bg-stone-200 p-6 rounded-lg text-center">
+                    <h3 class="font-bold text-xl mb-2 serif text-stone-800">Federalism</h3>
+                    <p class="text-sm text-stone-700">States control their own elections and National Guards, creating 50 decentralized checks on federal power.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: COMPARISON (Article 48 vs US Law) -->
+        <section id="comparison" class="section-content hidden-content fade-in space-y-6">
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4 serif">The "Article 48" Myth</h2>
+                <p class="mb-6 text-stone-700 max-w-4xl">
+                    Article 48 of the Weimar Constitution is often cited as the "death knell" of German democracy. It allowed the President to rule by decree and suspend fundamental rights without immediate parliament approval. Social media often conflates US Executive Orders with Article 48 Decrees. This comparison analyzes the primary texts to debunk that equivalence.
+                </p>
+
+                <!-- Interactive Comparison Toggle -->
+                <div class="flex justify-center space-x-4 mb-8">
+                    <button onclick="updateComparison('weimar')" id="btn-weimar" class="px-6 py-2 rounded-full bg-stone-800 text-white font-bold shadow-md hover:bg-stone-700 transition">View Weimar Article 48</button>
+                    <button onclick="updateComparison('us')" id="btn-us" class="px-6 py-2 rounded-full bg-stone-200 text-stone-600 font-bold shadow-sm hover:bg-stone-300 transition">View US Constitution</button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                    <!-- Dynamic Text Panel -->
+                    <div class="bg-stone-50 border border-stone-200 p-6 rounded-lg shadow-inner h-96 overflow-y-auto">
+                        <h3 id="comp-title" class="text-2xl font-bold text-red-800 mb-2 serif">Weimar Constitution: Article 48</h3>
+                        <div id="comp-content" class="text-stone-800 space-y-4">
+                            <!-- Content injected via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Analysis Panel -->
+                    <div class="bg-amber-50 border border-amber-200 p-6 rounded-lg h-96 overflow-y-auto">
+                        <h3 class="text-xl font-bold text-amber-900 mb-2 serif">Legal & Structural Analysis</h3>
+                        <p id="comp-analysis" class="text-stone-800">
+                            <!-- Content injected via JS -->
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: JUDICIARY (Data Viz) -->
+        <section id="judiciary" class="section-content hidden-content fade-in space-y-6">
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4 serif">The Zone of Twilight: Judicial Checks</h2>
+                <p class="mb-6 text-stone-700">
+                    A key argument against the slide to dictatorship is the historical precedence of the Supreme Court curbing Executive power. In <em>Youngstown Sheet & Tube Co. v. Sawyer</em> (1952), Justice Jackson defined the "Zone of Twilight"—where Presidential power is lowest when opposing the will of Congress.
+                </p>
+                <p class="mb-6 text-stone-700 text-sm italic">
+                    The chart below illustrates a curated dataset of major Supreme Court cases where Executive Authority was directly challenged. Unlike the passive courts of the Weimar era, the US SCOTUS has a track record of striking down overreach.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="chart-container">
+                        <canvas id="scotusChart"></canvas>
+                    </div>
+                    <div class="flex flex-col justify-center space-y-4">
+                        <div class="bg-stone-100 p-4 rounded border-l-4 border-green-600">
+                            <h4 class="font-bold">Youngstown v. Sawyer (1952)</h4>
+                            <p class="text-sm">Truman attempted to seize steel mills during the Korean War. <strong>Result:</strong> SCOTUS ruled the President cannot make law, only execute it. Seizure ruled unconstitutional.</p>
+                        </div>
+                        <div class="bg-stone-100 p-4 rounded border-l-4 border-green-600">
+                            <h4 class="font-bold">Hamdan v. Rumsfeld (2006)</h4>
+                            <p class="text-sm">Bush administration military commissions for Guantanamo detainees. <strong>Result:</strong> Ruled illegal; the President must comply with the Uniform Code of Military Justice and Geneva Conventions.</p>
+                        </div>
+                        <div class="bg-stone-100 p-4 rounded border-l-4 border-blue-600">
+                            <h4 class="font-bold">Trump v. Vance (2020)</h4>
+                            <p class="text-sm">President claimed absolute immunity from state criminal subpoenas. <strong>Result:</strong> SCOTUS ruled Article II and Supremacy Clause do not categorically preclude state criminal subpoenas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: FORUM DEBATE (Rebuttals) -->
+        <section id="forum" class="section-content hidden-content fade-in space-y-6">
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h2 class="text-3xl font-bold text-stone-900 mb-2 serif">The Public Forum: Fact-Checking Fears</h2>
+                <p class="mb-6 text-stone-600">
+                    Addressing common arguments found on platforms like Reddit and X regarding the "inevitable" slide into fascism. Click a "Fear" to reveal the Constitutional reality.
+                </p>
+
+                <div class="space-y-4" id="debate-container">
+                    <!-- Debate Items Generated by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-8 mt-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="serif text-lg text-stone-200 mb-2">Res Publica Analytics</p>
+            <p class="text-sm">Sources: Library of Congress, U.S. National Archives, The Federalist Papers, Weimar Constitution (1919).</p>
+            <p class="text-xs mt-4 opacity-50">This application is for educational purposes, utilizing primary sources to construct a comparative legal analysis.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- DATA & CONTENT ---
+
+        const comparisonData = {
+            weimar: {
+                title: "Weimar Constitution: Article 48 (1919)",
+                text: `<p class="mb-2 italic">"If public security and order are seriously disturbed or endangered within the German Reich, the President of the Reich may take measures necessary for their restoration, intervening if need be with the assistance of the armed forces."</p>
+                       <p class="mb-2 italic">"For this purpose he may suspend for a while, in whole or in part, the fundamental rights provided in Articles 114, 115, 117, 118, 123, 124 and 153."</p>
+                       <ul class="list-disc pl-5 mt-4 text-sm">
+                           <li><strong>Suspended:</strong> Personal liberty (Habeas Corpus equivalent).</li>
+                           <li><strong>Suspended:</strong> Freedom of speech & press.</li>
+                           <li><strong>Suspended:</strong> Right of assembly.</li>
+                           <li><strong>Suspended:</strong> Warrant protections.</li>
+                       </ul>`,
+                analysis: `<p class="mb-3"><strong>The Fatal Flaw:</strong> Article 48 explicitly allowed the Executive to suspend the Bill of Rights equivalent <em>within the text of the constitution itself</em>. It was not a violation of the law to become a dictator; it was a feature of the law.</p>
+                           <p>There was no strong Judicial Review mechanism to declare an Article 48 decree "unconstitutional" because the constitution expressly permitted it.</p>`
+            },
+            us: {
+                title: "U.S. Constitution: Checks on Emergency Power",
+                text: `<p class="mb-2"><strong>Suspension Clause (Art I, Sec 9):</strong> "The Privilege of the Writ of Habeas Corpus shall not be suspended, unless when in Cases of Rebellion or Invasion the public Safety may require it." (Note: Power given to Congress, not President, per <em>Ex parte Merryman</em>).</p>
+                       <p class="mb-2"><strong>3rd Amendment:</strong> No quartering of soldiers (prevents military occupation of homes).</p>
+                       <p class="mb-2"><strong>Posse Comitatus Act (1878):</strong> Limits federal military personnel from enforcing domestic policies.</p>
+                       <p class="mb-2"><strong>National Emergencies Act (1976):</strong> Emergencies expire automatically unless renewed; Congress can terminate via joint resolution.</p>`,
+                analysis: `<p class="mb-3"><strong>The Structural Blockade:</strong> The US Constitution has no provision allowing the President to suspend the First, Fourth, or Fifth Amendments. Even in war, the courts remain open (<em>Ex parte Milligan</em>).</p>
+                           <p>Any attempt to rule by decree (Executive Order) contrary to Congress is subject to Judicial Review and can be struck down immediately (e.g., <em>Youngstown</em>).</p>`
+            }
+        };
+
+        const debateData = [
+            {
+                fear: "The President can just declare Martial Law and stay in power forever.",
+                source: "Common sentiment on r/politics and X",
+                reality: "The 22nd Amendment & Ex parte Milligan",
+                rebuttal: "The <strong>22nd Amendment</strong> sets a hard limit on terms which cannot be suspended by decree. Furthermore, in <em>Ex parte Milligan (1866)</em>, the Supreme Court ruled that the application of martial law is unconstitutional where civil courts are open and functioning. The President cannot simply 'close' the courts or the electoral process without the cooperation of 50 state governors and Congress, creating an insurmountable logistical hurdle."
+            },
+            {
+                fear: "Executive Orders are basically dictatorial decrees like Hitler's.",
+                source: "Political forum discussions",
+                reality: "Legislative Override & Judicial Review",
+                rebuttal: "This is a false equivalence. An Article 48 decree had the force of law and could override Parliament. A US Executive Order is merely an instruction to federal agencies. It cannot create new laws, nor can it appropriate funding (Power of the Purse, Art I Sec 9). Congress can overturn any EO by passing a law, and the Supreme Court routinely strikes them down if they exceed statutory authority (e.g., limits on EPA authority, immigration bans)."
+            },
+            {
+                fear: "The 'Unitary Executive Theory' means the President is above the law.",
+                source: "Debates on Executive Branch Theory",
+                reality: "Separation of Powers (Federalist 51)",
+                rebuttal: "While the Unitary Executive Theory argues for presidential control over the executive branch, it does <strong>not</strong> grant control over the Judiciary or Legislature. In <em>Federalist No. 51</em>, Madison argues that 'Ambition must be made to counteract ambition.' Even with a strong executive, the President cannot fire judges, dissolve Congress, or unilaterally amend the Constitution. Recent rulings on immunity apply only to 'official acts,' not private crimes or attempts to subvert the election process."
+            }
+        ];
+
+        // --- CHART JS ---
+        let scotusChartInstance = null;
+
+        function initChart() {
+            const ctx = document.getElementById('scotusChart').getContext('2d');
+            scotusChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Civil War (Prize Cases)', 'WWII (Korematsu)', 'Korean War (Youngstown)', 'War on Terror (Hamdan)', 'Domestic (Trump v Vance)'],
+                    datasets: [{
+                        label: 'Executive Power Limitations',
+                        data: [40, 20, 90, 85, 80], // Conceptual "Strength of Check" score
+                        backgroundColor: [
+                            '#d6d3d1', // Mixed/Low (Civil War)
+                            '#ef4444', // Failure (Korematsu - Historic error)
+                            '#15803d', // Strong Check (Youngstown)
+                            '#15803d', // Strong Check (Hamdan)
+                            '#166534'  // Strong Check (Vance)
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const notes = [
+                                        "Court upheld blockade but limited scope.",
+                                        "A failure of checks (later repudiated).",
+                                        "President cannot seize private property.",
+                                        "President cannot create military tribunals unilaterally.",
+                                        "President is not immune from subpoenas."
+                                    ];
+                                    return notes[context.dataIndex];
+                                }
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Severity of Judicial Check on Executive Power (Conceptual Score)',
+                            font: { size: 16, family: 'Merriweather' }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'Strength of Judicial Rebuttal' },
+                            max: 100
+                        }
+                    }
+                }
+            });
+        }
+
+        // --- INTERACTION LOGIC ---
+
+        function switchSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(el => {
+                el.classList.add('hidden-content');
+            });
+            // Show target
+            document.getElementById(sectionId).classList.remove('hidden-content');
+
+            // Update Active Tab State
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active-tab');
+                btn.classList.add('inactive-tab');
+            });
+            const activeBtn = document.getElementById('nav-' + sectionId);
+            if (activeBtn) {
+                activeBtn.classList.add('active-tab');
+                activeBtn.classList.remove('inactive-tab');
+            }
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+
+            // Init chart if needed
+            if (sectionId === 'judiciary') {
+                if (!scotusChartInstance) {
+                    initChart();
+                } else {
+                    scotusChartInstance.update(); // Refresh animation
+                }
+            }
+        }
+
+        function updateComparison(type) {
+            const titleEl = document.getElementById('comp-title');
+            const contentEl = document.getElementById('comp-content');
+            const analysisEl = document.getElementById('comp-analysis');
+            const btnWeimar = document.getElementById('btn-weimar');
+            const btnUs = document.getElementById('btn-us');
+
+            if (type === 'weimar') {
+                titleEl.textContent = comparisonData.weimar.title;
+                titleEl.classList.replace('text-blue-800', 'text-red-800');
+                contentEl.innerHTML = comparisonData.weimar.text;
+                analysisEl.innerHTML = comparisonData.weimar.analysis;
+
+                btnWeimar.classList.replace('bg-stone-200', 'bg-stone-800');
+                btnWeimar.classList.replace('text-stone-600', 'text-white');
+                btnUs.classList.replace('bg-stone-800', 'bg-stone-200');
+                btnUs.classList.replace('text-white', 'text-stone-600');
+            } else {
+                titleEl.textContent = comparisonData.us.title;
+                titleEl.classList.replace('text-red-800', 'text-blue-800');
+                contentEl.innerHTML = comparisonData.us.text;
+                analysisEl.innerHTML = comparisonData.us.analysis;
+
+                btnUs.classList.replace('bg-stone-200', 'bg-stone-800');
+                btnUs.classList.replace('text-stone-600', 'text-white');
+                btnWeimar.classList.replace('bg-stone-800', 'bg-stone-200');
+                btnWeimar.classList.replace('text-white', 'text-stone-600');
+            }
+        }
+
+        function renderDebate() {
+            const container = document.getElementById('debate-container');
+            container.innerHTML = '';
+
+            debateData.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'bg-stone-100 rounded-lg overflow-hidden border border-stone-200 card cursor-pointer';
+                div.innerHTML = `
+                    <div class="p-4 flex justify-between items-center bg-stone-200" onclick="toggleAccordion(${index})">
+                        <div class="flex flex-col">
+                            <span class="text-xs font-bold text-red-600 uppercase tracking-widest mb-1">Common Fear</span>
+                            <span class="font-medium text-stone-800 text-lg">"${item.fear}"</span>
+                            <span class="text-xs text-stone-500 mt-1">Source: ${item.source}</span>
+                        </div>
+                        <span id="icon-${index}" class="text-2xl text-stone-400 font-bold">+</span>
+                    </div>
+                    <div id="content-${index}" class="hidden-content bg-white p-6 border-t border-stone-200">
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <div class="md:w-1/3">
+                                <h4 class="text-sm font-bold text-stone-500 uppercase">Legal Reality</h4>
+                                <p class="text-lg font-bold text-amber-700 serif">${item.reality}</p>
+                            </div>
+                            <div class="md:w-2/3 border-l-2 border-stone-200 pl-4">
+                                <p class="text-stone-700 leading-relaxed">${item.rebuttal}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function toggleAccordion(index) {
+            const content = document.getElementById(`content-${index}`);
+            const icon = document.getElementById(`icon-${index}`);
+
+            if (content.classList.contains('hidden-content')) {
+                content.classList.remove('hidden-content');
+                content.classList.add('fade-in');
+                icon.textContent = '-';
+                icon.classList.add('text-amber-600');
+            } else {
+                content.classList.add('hidden-content');
+                icon.textContent = '+';
+                icon.classList.remove('text-amber-600');
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // initChart() is lazy-loaded
+            renderDebate();
+            updateComparison('weimar'); // Default state
+        });
+
+    </script>
+</body>
+</html>
