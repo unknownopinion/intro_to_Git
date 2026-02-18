@@ -34,7 +34,8 @@ jobs:
     steps:
       # We'll need to check out the repository so that we can edit the README
       - name: Checkout
-        uses: actions/checkout@v2
+        # v4.2.2 (Node 20 runtime) - Pinned for performance and security
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0 # Let's get all the branches
 
