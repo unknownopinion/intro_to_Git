@@ -1,0 +1,3 @@
+## 2024-05-22 - [Optimizing Non-Code Repositories]
+**Learning:** In repositories that primarily consist of documentation or configuration (like GitHub Skills courses), performance optimizations often lie in the CI/CD workflows rather than application code. Upgrading GitHub Actions (e.g., `actions/checkout` from v2 to v4) is a valid "performance" improvement as it moves from deprecated Node.js runtimes (Node 12) to modern ones (Node 20), ensuring faster startup and future compatibility.
+**Action:** When working on non-code repositories, look for `.github/workflows` to optimize runner efficiency and action versions.
