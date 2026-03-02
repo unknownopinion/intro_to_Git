@@ -1,0 +1,3 @@
+## 2024-05-15 - Unoptimized Assets in Learning Repositories
+**Learning:** Repositories consisting primarily of Markdown and CI/CD workflows for courses (like GitHub Skills) often contain unoptimized image assets (like `.png` screenshots). Even without application code, optimizing these assets is a measurable performance win as it reduces payload sizes for users loading the repository's `README.md` or associated documentation pages.
+**Action:** When auditing repositories without direct application source code, prioritize checking the size and format of static assets (like images) served in the documentation.
