@@ -1,0 +1,3 @@
+## 2024-05-18 - GitHub Actions Checkout & Update Step Version Bumps
+**Learning:** We can optimize the stability and performance of GitHub Actions workflows by upgrading `actions/checkout@v2` to `v4` and `skills/action-update-step@v1` to `v2`. Node 12 & 16 (used by older action versions) are deprecated, so upgrading leverages Node 20 which is faster and maintained. The `fetch-depth: 0` property must be preserved for `skills/action-update-step` to function.
+**Action:** Always verify that GitHub action dependencies are on their latest stable major versions for optimal workflow execution times and to avoid deprecation warnings.
