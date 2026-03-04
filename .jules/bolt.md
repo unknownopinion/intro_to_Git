@@ -1,0 +1,3 @@
+## 2024-05-24 - Node.js version in GitHub Actions impacts speed
+**Learning:** Using outdated actions (like `actions/checkout@v2` and `skills/action-update-step@v1`) forces GitHub Actions to use deprecated Node.js versions (e.g., Node 12 or 16), which are significantly slower and less efficient than the modern Node 20 runtime used by updated actions (like `v4` and `v2`, respectively).
+**Action:** Always verify and use the latest major versions of GitHub Actions (`actions/*`, `skills/*`) to ensure workflows run on the latest, most performant runtime environments like Node 20.

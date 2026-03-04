@@ -34,14 +34,14 @@ jobs:
     steps:
       # We'll need to check out the repository so that we can edit the README
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4 # Upgraded to v4 for faster Node 20 runtime
         with:
           fetch-depth: 0 # Let's get all the branches
 
       # Update README to close <details id=1> and open <details id=2>
       # and set STEP to '2'
       - name: Update to step 2
-        uses: skills/action-update-step@v1
+        uses: skills/action-update-step@v2 # Upgraded to v2 for faster Node 20 runtime
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           from_step: 1
