@@ -1,0 +1,3 @@
+## 2024-05-15 - GitHub Actions Node 20 Runner Performance Improvement
+**Learning:** Upgrading GitHub Actions like `actions/checkout` to `v4` and `skills/action-update-step` to `v2` leverages Node 20 environment in runners. This not only avoids Node 16 deprecation warning overhead but leads to measurable faster workflow execution times across CI/CD pipelines.
+**Action:** Always verify GitHub Actions versions in workflows and proactively update them to versions using the latest Node.js runtimes (Node 20+) to ensure maximum execution speed and remove deprecation warning overheads.
