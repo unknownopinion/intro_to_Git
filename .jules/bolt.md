@@ -1,0 +1,3 @@
+## 2024-03-06 - GitHub Actions Node 20 Upgrade
+**Learning:** Legacy GitHub Actions (like checkout@v2 and action-update-step@v1) use deprecated Node 16 environments, which leads to slower initialization, increased memory usage, and execution warnings. Upgrading to checkout@v4 and action-update-step@v2 leverages Node 20, providing measurable performance improvements in CI execution times, particularly in courses heavily reliant on sequential GitHub Actions workflows.
+**Action:** Always check the runtime environment of GitHub Actions dependencies in course repositories and proactively upgrade to the latest versions that support current Node LTS releases to ensure optimal CI performance.
