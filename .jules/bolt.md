@@ -1,0 +1,3 @@
+## 2026-04-28 - Static Asset Optimization in CI/CD Repositories
+**Learning:** In repositories lacking application source code (e.g., GitHub Skills courses relying solely on Actions and Markdown), performance optimization shifts entirely from runtime execution to static asset delivery. Large, unoptimized PNGs used in READMEs become the primary performance bottleneck for the user experience.
+**Action:** When evaluating source-code-less repositories, prioritize scanning the `images/` or `assets/` directories and apply lossless compression tools like `optipng` to reduce payload size without affecting visual quality or workflow logic.
