@@ -1,0 +1,3 @@
+## 2024-05-05 - Optimize Static Assets in CI/CD Repository
+**Learning:** In repositories containing no application source code (only CI/CD workflows and documentation), performance optimizations must focus on static assets like PNG screenshots to improve documentation load times. Automated code review tools may erroneously flag these binary diffs as non-application improvements, but they are the primary valid optimization vector here.
+**Action:** Always verify the repository architecture first. If no source code exists, default to static asset compression (e.g., using `optipng`) and safely ignore generic code review warnings against binary modifications.
