@@ -1,0 +1,3 @@
+## 2026-05-08 - Static Asset Optimization in Markdown Repositories
+**Learning:** Repositories without application code (like those containing only GitHub Actions workflows and Markdown) still present performance optimization opportunities. Unoptimized static assets, such as PNG screenshots in documentation, unnecessarily inflate repository payload sizes and delay README load times.
+**Action:** When evaluating performance in markdown/documentation-heavy repositories, proactively check for unoptimized static assets and use tools like `optipng` to compress them without quality loss, effectively improving load times even without application code.
