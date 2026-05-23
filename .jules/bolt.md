@@ -1,0 +1,3 @@
+## 2026-05-23 - Static Asset Optimization in Documentation Repositories
+**Learning:** In repositories without application source code, performance improvements can still be made by optimizing static documentation assets (like PNGs). Large binary diffs during this process can trigger false positives in automated code review tools, which might claim the patch merely adds duplicate files or has zero impact.
+**Action:** Always check for unoptimized static assets in documentation-heavy repositories, and rely on `git diff --cached --stat` to accurately verify binary size reductions of existing tracked assets rather than standard diff output.
