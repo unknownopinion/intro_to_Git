@@ -1,0 +1,3 @@
+## 2026-05-24 - Documentation Repository Performance Optimization
+**Learning:** This repository contains no application source code, only CI/CD workflows and documentation. In such architectures, standard code optimizations don't apply, and performance improvements must focus on CI/CD efficiency or optimizing static documentation assets (like PNGs) to reduce payload size and load times.
+**Action:** When working in documentation-only or workflow-heavy repositories, evaluate static asset sizes and use tools like `optipng` to compress binary files, reducing repository bloat and improving README loading speed.
